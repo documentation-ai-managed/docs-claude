@@ -1,0 +1,121 @@
+---
+title: Core Features
+description: Explore the essential capabilities of Claude for efficient documentation organization and collaboration.
+---
+
+## Overview
+
+Claude provides powerful tools to streamline your documentation workflow. You create, edit, collaborate, and organize content effortlessly. Key features include intuitive editing interfaces, built-in version history, real-time team collaboration, and advanced search capabilities.
+
+<Columns cols={3}>
+  <Card title="Document Creation & Editing" icon="edit-3" href="#document-creation">
+    Build rich MDX pages with live previews and syntax highlighting.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes with full history and easy rollbacks.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Invite teammates for seamless real-time editing.
+  </Card>
+</Columns>
+
+<Columns cols={1}>
+  <Card title="Search & Organization" icon="search" href="#search-organization">
+    Find and structure your docs with tags and filters.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Start new documents directly from the dashboard. You access a full-featured MDX editor with real-time preview, auto-save, and syntax validation.
+
+<Steps>
+  <Step title="Create New Doc" icon="plus">
+    Click the `New Page` button and select `MDX Document`.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the split-view editor. Markdown on the left, live preview on the right.
+  </Step>
+  <Step title="Add Components" icon="layers">
+    Insert components like `<Callout>` or `<Tabs>` via the toolbar.
+  </Step>
+</Steps>
+
+For example, add a code snippet:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch user data
+  const response = await fetch('https://api.example.com/users');
+  const users = await response.json();
+  console.log(users);
+  ```
+  ```python
+  # Fetch user data
+  import requests
+  response = requests.get('https://api.example.com/users')
+  users = response.json()
+  print(users)
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Enable `liveReload` in settings for instant updates during edits.
+</Callout>
+
+## Version Control and History Tracking
+
+Claude automatically saves every change. You view, compare, and revert versions anytime.
+
+Access history via the page menu. Each version includes a timestamp, author, and diff preview.
+
+```mermaid
+graph TD
+    A[Draft v1.0] --> B[Edit: Add intro]
+    B --> C[Review: Fix typos]
+    C --> D[Publish v1.1]
+    D --> E[Rollback option]
+```
+
+<Expandable title="Compare Versions" default-open="true">
+  Select two versions to see side-by-side diffs. Merge changes selectively.
+</Expandable>
+
+## Collaboration Features for Teams
+
+Invite team members with role-based permissions: viewer, editor, admin.
+
+<Tabs>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users edit simultaneously with cursor indicators and conflict resolution.
+  </Tab>
+  <Tab title="Comments & Reviews" icon="message-circle">
+    Add inline comments. Resolve threads before publishing.
+  </Tab>
+  <Tab title="Notifications" icon="bell">
+    Get alerts for mentions, edits, or approvals via email or in-app.
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Use `@mentions` like `@team-member` to notify collaborators instantly.
+</Callout>
+
+## Search and Organization Options
+
+Organize docs with tags, folders, and global search. Filter by content, author, or date.
+
+| Feature | Description | Example Use |
+|---------|-------------|-------------|
+| Tags | Add custom labels | `api`, `guide`, `internal` |
+| Folders | Nested organization | `/docs/guides/`, `/docs/api/` |
+| Search | Full-text with filters | `Search: "authentication" tag:api` |
+| Pinning | Quick access favorites | Dashboard shortcuts |
+
+Advanced search supports regex and boolean operators, like `auth OR login >2024-01-01`.
+
+<Expandable title="Advanced Filters">
+  Combine filters: `from:alice status:published`.
+</Expandable>
+
+Master these features to boost your team's documentation efficiency.

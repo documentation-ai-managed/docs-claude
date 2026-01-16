@@ -1,0 +1,157 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Claude with details on new features and bug fixes.
+---
+
+## Recent Updates
+
+Stay informed about Claude's evolution. You receive automatic notifications for major releases, but check here for full details on changes, enhancements, and migration steps.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for `<Video>` and `<Iframe>` components to embed rich media directly in your MDX pages.
+- Introduced `<Columns>` layouts for creating responsive feature grids without custom CSS.
+
+## Improvements
+
+- Enhanced Mermaid diagram rendering with better error handling for complex graphs.
+- Optimized build times by `>30%` for sites with 100+ documentation pages.
+
+## Bug Fixes
+
+- Fixed parsing errors when using nested code blocks inside `<Steps>` components.
+- Resolved icon rendering issues in `<Card>` components on dark mode.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New `<ParamField>` and `<ResponseField>` components for streamlined API documentation.
+- Added `tags` prop to `<Update>` components for better changelog categorization.
+
+## Bug Fixes
+
+- Corrected attribute parsing for kebab-case props like `show-lines`.
+- Fixed self-closing component warnings in JSX validation.
+
+### Migration Notes
+
+Update your config to use the new media components:
+
+<CodeGroup tabs="JavaScript,TypeScript">
+````javascript
+// Before
+<Image src="logo.png" alt="Logo" />
+
+// After
+<Video src="https://example.com/demo.mp4" title="Demo" width="560" height="315" />
+````
+````typescript
+// Before
+<Image src="logo.png" alt="Logo" />
+
+// After
+<Video src="https://example.com/demo.mp4" title="Demo" width="560" height="315" />
+````
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Initial release with core MDX components: `<Callout>`, `<Card>`, `<Steps>`, `<Tabs>`, and more.
+- Full support for YAML frontmatter parsing and JSX escaping rules.
+
+## Breaking Changes
+
+- Removed legacy `<Mermaid>` component wrapper—use fenced code blocks only.
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to upgrade Claude to the latest version.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+
+  Create a backup of your `docs/` directory:
+
+  ````bash
+  cp -r docs docs-backup-$(date +%Y%m%d)
+  ````
+
+  </Step>
+  <Step title="Install Latest Version" icon="download">
+
+  <Tabs>
+    <Tab title="npm" icon="package">
+    ````bash
+    npm install claude-docs@latest
+    ````
+    </Tab>
+    <Tab title="yarn" icon="package">
+    ````bash
+    yarn add claude-docs@latest
+    ````
+    </Tab>
+  </Tabs>
+
+  </Step>
+  <Step title="Rebuild and Deploy" icon="rocket">
+
+  Rebuild your documentation:
+
+  ````bash
+  npm run build
+  npm run deploy
+  ````
+
+  Test at `https://docs.example.com`.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Check the [Quickstart](/quickstart) guide for full setup after upgrading.
+</Callout>
+
+## Backward Compatibility
+
+Claude maintains `>95%` compatibility across minor versions. Review breaking changes in each `<Update>` above. Use the `<ParamField deprecated="true">` syntax for legacy props.
+
+<Expandable title="Detailed Compatibility Matrix" default-open="false">
+
+| Version | MDX Components | Build Speed | Breaking Changes |
+|---------|----------------|-------------|------------------|
+| v1.2.0  | All            | Fastest     | None             |
+| v1.1.0  | All except Video | Fast       | Attribute parsing |
+| v1.0.0  | Core only      | Baseline    | Mermaid syntax   |
+
+</Expandable>
+
+## Upcoming Features
+
+Preview what's next for Claude.
+
+<Columns cols={3}>
+  <Card title="Advanced Theming" icon="palette" href="/configuration">
+    Custom brand colors and dark mode toggles.
+  </Card>
+  <Card title="AI-Powered Search" icon="search" href="/guide">
+    Semantic search across your docs.
+  </Card>
+  <Card title="Collaborative Editing" icon="users" href="/authentication">
+    Real-time edits with GitHub integration.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Suggest features via GitHub issues at `https://github.com/claude-docs`.
+</Callout>

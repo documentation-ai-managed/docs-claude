@@ -1,0 +1,112 @@
+---
+title: Introduction to Claude
+description: Discover Claude, the default documentation space for organizing and managing your project documentation with ease.
+---
+
+## Overview
+
+Claude provides a centralized space to organize and manage your project documentation. You create pages, embed code examples, and collaborate seamlessly using MDX-powered components. Benefit from intuitive navigation, version history, and searchable content to streamline your workflow.
+
+## Key Features
+
+Claude simplifies documentation with powerful tools designed for developers and teams.
+
+<Columns cols={3}>
+  <Card title="MDX Components" icon="code" href="/components">
+    Use rich components like `<Callout>`, `<Steps>`, and `<Tabs>` to create engaging docs.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/changelog">
+    Track changes with built-in history and changelog entries.
+  </Card>
+  <Card title="Searchable Content" icon="search" href="/search">
+    Quickly find information across all your pages.
+  </Card>
+  <Card title="Custom Branding" icon="palette" href="/branding">
+    Apply your brand colors, like `#3B82F6`, for a consistent look.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start by customizing your space with the brand color `#3B82F6` in your theme settings.
+</Callout>
+
+## Quick Start
+
+Get up and running in minutes with these steps.
+
+<Steps>
+  <Step title="Create Your Space" icon="plus">
+    Log in and select "New Documentation Space". Name it for your project, like "MyApp Docs".
+  </Step>
+  <Step title="Add Your First Page" icon="file-plus">
+    Click "New Page" and choose `introduction.mdx`. Add frontmatter with your `title` and `description`.
+  </Step>
+  <Step title="Insert Components" icon="components">
+    Use `<Columns>` and `<Card>` for layouts. Preview changes live.
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Save and share the public URL. Embed in your README or site.
+  </Step>
+</Steps>
+
+Here is a basic MDX example to embed in your pages:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch documentation metadata
+  const response = await fetch('https://api.example.com/docs');
+  const docs = await response.json();
+  console.log(docs.title); // "Introduction to Claude"
+  ```
+  ```python
+  # Fetch documentation metadata
+  import requests
+  response = requests.get('https://api.example.com/docs')
+  docs = response.json()
+  print(docs['title'])  # "Introduction to Claude"
+  ```
+</CodeGroup>
+
+## Brand Guidelines
+
+Follow these guidelines to maintain consistency.
+
+<Expandable title="Primary Brand Color" default-open="true">
+  Use `#3B82F6` as your primary blue for buttons, links, and accents.
+
+  ```css
+  :root {
+    --brand-primary: #3B82F6;
+  }
+
+  .button {
+    background-color: var(--brand-primary);
+    color: white;
+  }
+  ```
+</Expandable>
+
+<Expandable title="Typography and Icons">
+  Pair with sans-serif fonts and Lucide icons like `code` or `zap`.
+</Expandable>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Dive into detailed setup instructions.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your documentation space.
+  </Card>
+  <Card title="Full Component Reference" icon="book-open" href="/components">
+    Explore all available MDX components.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Explore the links above to build your documentation. Customize with `#3B82F6` for branding.
+</Callout>
